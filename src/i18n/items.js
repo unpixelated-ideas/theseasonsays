@@ -1,4 +1,7 @@
+import { jejuItems } from './jeju.js';
+
 export const itemCopy = {
+ jje: jejuItems,
   en: {
     year: 'Year', annual: 'Year at a glance',
     allowed: 'Allowed', gray: 'Gray area', notAllowed: 'Not allowed',

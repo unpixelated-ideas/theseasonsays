@@ -12,4 +12,4 @@ for(const language of supportedLanguages){
  await mkdir(directory,{recursive:true});
  await writeFile(`${directory}index.html`,entryPage(template,language));
 }
-console.log('Static build ready in dist/ (en, ko, ga)');
+console.log('Static build ready in dist/ (' + supportedLanguages.join(', ') + ')');

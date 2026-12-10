@@ -1,4 +1,7 @@
+import { jejuAbout } from './jeju.js';
+
 export const aboutPages = {
+ jje: jejuAbout,
   en: {
     heading: 'About The Season Says',
     introduction: "Every part of the year has something special to offer. From seasonal traditions and decorations to food, drinks, and the changing weather, there's something wonderful about fully embracing each season for what makes it unique.",

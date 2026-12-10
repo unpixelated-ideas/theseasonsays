@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Nanum YetHangul";
+  src: url("../fonts/nanum-barun-gothic-yethangul.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+302E-302F, U+A960-A97F, U+AC00-D7FF;
+}
+
+/* CSS requests the face only for matching text in an opted-in element. */
+:lang(jje):not(option), .historical-hangul {
+  font-family: "Nanum YetHangul", Arial, "Apple SD Gothic Neo", sans-serif;
+  font-synthesis: weight;
+}
+
+:lang(jje):is(.brand, .intro, summary span, .suggestions ul, .countdown strong, .annual-list h3, .year-controls select) {
+  font-family: "Nanum YetHangul", Arial, "Apple SD Gothic Neo", sans-serif;
+}

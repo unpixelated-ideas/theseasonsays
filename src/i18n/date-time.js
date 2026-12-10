@@ -2,6 +2,11 @@
 export const dateTimeLabels = {
   en: { localZone: 'Local time zone' },
   ko: { localZone: '현지 시간대' },
+  jje: {
+    localZone: '이디 시간대',
+    months: Array.from({length: 12}, (_, index) => `${index + 1}월`),
+    weekdays: ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'],
+  },
   ga: {
     localZone: 'Crios ama áitiúil',
     months: ['Eanáir', 'Feabhra', 'Márta', 'Aibreán', 'Bealtaine', 'Meitheamh',

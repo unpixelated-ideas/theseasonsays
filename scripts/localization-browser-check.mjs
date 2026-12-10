@@ -7,7 +7,7 @@ const browser=await chromium.launch({headless:true,channel:process.env.BROWSER_C
 try{
  const page=await browser.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(error.message));
- const origin='http://127.0.0.1:5173';
+ const origin=process.env.PREVIEW_ORIGIN||'http://127.0.0.1:5173';
  const template=await readFile('index.html','utf8');
  for(const language of supportedLanguages){
   const path=`/${languagePath(language)}`;
@@ -40,9 +40,9 @@ try{
   for(const selector of ['meta[name="description"]','meta[property="og:description"]','meta[name="twitter:description"]'])assert.equal(await page.locator(selector).getAttribute('content'),site.metadataDescription[language]);
   assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute('content'),site.productName[language]);
  };
- for(const language of ['ko','ga','en']){await page.locator('#language').selectOption(language);await check(language);}
- for(const language of ['ga','ko','en']){await page.goBack();await check(language);}
- for(const language of ['ko','ga','en']){await page.goForward();await check(language);}
+ for(const language of ['ko','jje','ga','en']){await page.locator('#language').selectOption(language);await check(language);}
+ for(const language of ['ga','jje','ko','en']){await page.goBack();await check(language);}
+ for(const language of ['ko','jje','ga','en']){await page.goForward();await check(language);}
  assert.deepEqual(errors,[]);
  console.log('Localization checks passed: raw served/built HTML, preview bytes/MIME, direct URLs, refresh, preference precedence, hash preservation, no reload, Back/Forward, live metadata.');
 }finally{await browser.close();}

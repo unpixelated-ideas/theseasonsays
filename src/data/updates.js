@@ -6,6 +6,7 @@ export const updates = [
     en: ["The first version of The Season Says is here!"],
     ko: ["계절이 말한다의 첫 번째 버전이 출시되었습니다!"],
     ga: ["Tá an chéad leagan de Deir an Séasúr anseo!"],
+    jje: ["계절이 ᄀᆞᆯ아 주는 말 첫 판이 나와수다!"],
   },
   {
     date: "2026-09-09",
@@ -13,6 +14,7 @@ export const updates = [
     en: ["Refined the site's color schemes for a more consistent look and feel."],
     ko: ["사이트의 색상 구성을 다듬어 더욱 일관된 디자인을 구현했습니다."],
     ga: ["Cuireadh feabhas ar scéimeanna dathanna an tsuímh chun cuma agus mothú níos comhsheasmhaí a chruthú."],
+    jje: ["사이트가 고르게 보이게 빛깔을 다듬어수다."],
   },
   {
     date: "2026-09-15",
@@ -20,6 +22,7 @@ export const updates = [
     en: ["Said goodbye to the original name, In Season, and officially introduced The Season Says.", "Added Privacy Policy and Terms of Service pages."],
     ko: ["기존 이름인 In Season과 작별하고 계절이 말한다를 공식적으로 소개했습니다.", "개인정보 처리방침과 이용약관 페이지를 추가했습니다."],
     ga: ["Fágadh an bunainm, In Season, inár ndiaidh agus seoladh Deir an Séasúr go hoifigiúil.", "Cuireadh leathanaigh don Pholasaí Príobháideachais agus do na Téarmaí Seirbhíse leis."],
+    jje: ["In Season이라는 옛 이름을 보내곡 계절이 ᄀᆞᆯ아 주는 말을 정식으로 내놔수다.", "개인정보 처리 방침이영 이용 약관 페이지를 더ᄒᆞ여수다."],
   },
   {
     date: "2026-09-22",
@@ -27,6 +30,7 @@ export const updates = [
     en: ["Improved link previews so The Season Says looks better when shared through iMessage, Discord, and other apps.", "Revisited the descriptions throughout the site to make the seasonal guidance clearer and more consistent."],
     ko: ["iMessage, Discord 및 기타 앱에서 계절이 말한다를 공유할 때 더 보기 좋도록 링크 미리보기를 개선했습니다.", "계절별 안내가 더 명확하고 일관되도록 사이트 전반의 설명을 다듬었습니다."],
     ga: ["Feabhsaíodh réamhamhairc nasc ionas go mbeidh cuma níos fearr ar Deir an Séasúr nuair a chomhroinntear é trí iMessage, Discord agus aipeanna eile.", "Athbhreithníodh na tuairiscí ar fud an tsuímh chun an treoir shéasúrach a dhéanamh níos soiléire agus níos comhsheasmhaí."],
+    jje: ["iMessage, Discord, 다른 앱에서 주소를 나눌 때 미리 보이는 모양을 다듬어수다.", "철 길잡이가 더 또렷ᄒᆞ게 사이트 곳곳의 설명을 다시 써수다."],
   },
   {
     date: "2026-09-23",
@@ -34,6 +38,7 @@ export const updates = [
     en: ["Added a divider between the Allowed and Not Allowed sections on mobile devices to make things easier to read."],
     ko: ["모바일 기기에서 더 쉽게 읽을 수 있도록 허용 및 허용되지 않음 섹션 사이에 구분선을 추가했습니다."],
     ga: ["Cuireadh deighilteoir idir na rannáin Ceadaithe agus Ní cheadaítear ar ghléasanna soghluaiste chun iad a dhéanamh níos éasca le léamh."],
+    jje: ["손전화에서 읽기 좋게 지금 즐길 거랑 아직 이른 거 사이에 줄을 그어수다."],
   },
   {
     date: "2026-09-27",
@@ -41,6 +46,7 @@ export const updates = [
     en: ["Made the date slider easier to navigate.", "Improved how the site explains overlapping seasons and traditions.", "Expanded the Allowed and Not Allowed sections based on user feedback."],
     ko: ["날짜 슬라이더를 더 쉽게 탐색할 수 있도록 개선했습니다.", "겹치는 계절과 전통에 대한 사이트의 설명을 개선했습니다.", "사용자 의견을 바탕으로 허용 및 허용되지 않음 섹션을 확대했습니다."],
     ga: ["Rinneadh an sleamhnán dáta níos éasca le húsáid.", "Feabhsaíodh an chaoi a míníonn an suíomh séasúir agus traidisiúin a fhorluíonn.", "Leathnaíodh na rannáin Ceadaithe agus Ní cheadaítear bunaithe ar aiseolas úsáideoirí."],
+    jje: ["날짜 밀대로 날을 고르기 쉽게 고쳐수다.", "겹치는 철이영 풍속의 설명을 다듬어수다.", "보내 준 의견을 듣곡 지금 즐길 거랑 아직 이른 거를 더 넣어수다."],
   },
   {
     date: "2026-10-10",
@@ -48,6 +54,7 @@ export const updates = [
     en: ["Added an About page explaining the idea behind The Season Says.", "Updated the Privacy Policy and Terms of Service.", "Created new pages for submitting feedback.", "Reimagined the calendar as the Seasonal Timeline, offering a more complete look at the year and its seasonal traditions.", "Gave each seasonal event its own distinctive emoji."],
     ko: ["계절이 말한다의 취지를 설명하는 소개 페이지를 추가했습니다.", "개인정보 처리방침과 이용약관을 업데이트했습니다.", "피드백을 제출할 수 있는 새 페이지를 만들었습니다.", "달력을 계절 타임라인으로 새롭게 구성하여 한 해와 계절별 전통을 더 폭넓게 살펴볼 수 있도록 했습니다.", "각 계절 행사에 고유한 이모지를 부여했습니다."],
     ga: ["Cuireadh leathanach Maidir Linn leis a mhíníonn an smaoineamh atá taobh thiar de Deir an Séasúr.", "Nuashonraíodh an Polasaí Príobháideachais agus na Téarmaí Seirbhíse.", "Cruthaíodh leathanaigh nua chun aiseolas a chur isteach.", "Athshamhlaíodh an féilire mar Amlíne na Séasúr, ag tabhairt léargas níos iomláine ar an mbliain agus ar a traidisiúin shéasúracha.", "Tugadh emoji ar leith do gach imeacht séasúrach."],
+    jje: ["이 길잡이를 만든 까닭을 담은 소개 페이지를 더ᄒᆞ여수다.", "개인정보 처리 방침이영 이용 약관을 고쳐수다.", "의견을 보낼 새 페이지를 만들어수다.", "ᄒᆞᆫ 해랑 철 풍속을 두루 보게 달력을 새로 꾸며수다.", "행사마닥 다른 이모지를 붙여수다."],
   },
   {
     date: "2026-10-18",
@@ -55,6 +62,7 @@ export const updates = [
     en: ["Expanded the Seasonal Timeline to cover 1900 through 2127, up from its original range of 2024 to 2028.", "Introduced a new beta feature that lets you open and share dedicated pages for individual items in the Allowed and Not Allowed sections.", "Fixed an issue that prevented the site's favicon from displaying correctly."],
     ko: ["계절 타임라인의 범위를 기존 2024~2028년에서 1900~2127년으로 확대했습니다.", "허용 및 허용되지 않음 섹션의 개별 항목에 대한 전용 페이지를 열고 공유할 수 있는 새로운 베타 기능을 도입했습니다.", "사이트의 파비콘이 올바르게 표시되지 않던 문제를 수정했습니다."],
     ga: ["Leathnaíodh Amlíne na Séasúr chun an tréimhse ó 1900 go 2127 a chlúdach, in ionad an raoin bhunaidh ó 2024 go 2028.", "Tugadh isteach gné nua béite a ligeann duit leathanaigh ar leith a oscailt agus a chomhroinnt do mhíreanna aonair sna rannáin Ceadaithe agus Ní cheadaítear.", "Réitíodh fadhb a chuir cosc ar dheilbhín an tsuímh a bheith le feiceáil i gceart."],
+    jje: ["2024년부텀 2028년까지던 달력을 1900년부텀 2127년까지 늘려수다.", "지금 즐길 거랑 아직 이른 거를 ᄒᆞ나씩 열엉 주소를 나눌 수 있게 시험 기능을 넣어수다.", "사이트 아이콘이 제대로 안 보이던 걸 고쳐수다."],
   },
   {
     date: "2026-11-21",
@@ -62,6 +70,7 @@ export const updates = [
     en: ["Refined the design of each seasonal item's shareable page for a clearer, more polished experience."],
     ko: ["각 계절 항목의 공유 가능한 페이지 디자인을 다듬어 더 명확하고 세련된 이용 경험을 제공하도록 개선했습니다."],
     ga: ["Cuireadh feabhas ar dhearadh leathanach in-chomhroinnte gach míre séasúraí chun eispéireas níos soiléire agus níos snasta a chur ar fáil."],
+    jje: ["철에 맞는 항목마닥 따로 나눌 수 이신 페이지를 더 알아보기 쉽게 다듬어수다."],
   },
   {
     date: "2026-11-26",
@@ -69,9 +78,19 @@ export const updates = [
     en: ["Happy Thanksgiving! Updated several items in response to user feedback.", "Further refined each seasonal item's shareable page to make it easier to read."],
     ko: ["행복한 추수감사절 보내세요! 사용자 의견을 반영해 여러 항목을 업데이트했습니다.", "각 계절 항목의 공유 가능한 페이지를 더 쉽게 읽을 수 있도록 추가로 다듬었습니다."],
     ga: ["Lá an Altaithe sona daoibh! Nuashonraíodh roinnt míreanna mar fhreagra ar aiseolas úsáideoirí.", "Cuireadh tuilleadh feabhais ar leathanach in-chomhroinnte gach míre séasúraí chun é a dhéanamh níos éasca le léamh."],
+    jje: ["추수감사절 잘 보냅서! 보내 준 의견대로 몇 가지를 고쳐수다.", "항목마닥 나눌 수 이신 페이지를 읽기 쉽게 더 다듬어수다."],
+  },
+  {
+    date: "2026-12-10",
+    version: "v0.9",
+    en: ["Added Jeju language support."],
+    ko: ["제주어 지원을 추가했습니다."],
+    ga: ["Cuireadh tacaíocht don teanga Jeju leis."],
+    jje: ["제주어로도 볼 수 이수다."],
   },
 ];
 export const updateLabels = {
+  jje: { title: '고친 내역', close: '닫기' },
   en: { title: 'Update Log', close: 'Close' },
   ko: { title: '업데이트 기록', close: '닫기' },
   ga: { title: 'Loga Nuashonruithe', close: 'Dún' },

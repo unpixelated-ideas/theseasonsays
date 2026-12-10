@@ -275,3 +275,23 @@ summary .overlap-emoji{display:inline;margin:0 8px 0 0;font-size:1em;color:inher
   .item-legend li { flex-basis: 110px; }
   .item-rule { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); font-size: .9375rem; }
 }
+
+.controls:has(.language-notice) { flex-wrap: wrap; row-gap: .5rem; }
+.language-notice {
+  flex: 0 1 43rem;
+  display: flex;
+  gap: .75rem;
+  align-items: start;
+  margin-inline-start: auto;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: .875rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.language-notice p { margin: 0; }
+.language-notice p + p { margin-block-start: .4rem; }
+.language-notice strong { margin-inline-end: .4em; }
+.language-notice button { min-width: 44px; flex: none; }

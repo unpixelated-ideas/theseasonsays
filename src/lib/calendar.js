@@ -143,6 +143,7 @@ export function activeOn(rows, annual, date) {
           const winterAutumn = {
             en: ['Sweater-weather themes', 'Warm cider'],
             ko: ['스웨터가 어울리는 날씨 테마', '따뜻한 사과 사이다'],
+            jje: ['스웨터 입기 좋은 날 꾸밈', 'ᄄᆞᄄᆞᆺᄒᆞᆫ 사과 사이다'],
             ga: ['Téamaí aimsire geansaí', 'Leann úll te'],
           };
           const donutIndex = (period.permissible_food_en || '').split(' | ').indexOf('Apple cider donuts');

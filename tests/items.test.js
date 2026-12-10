@@ -1,3 +1,4 @@
+import {supportedLanguages} from '../src/config/site.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -14,11 +15,11 @@ test('holiday music follows inclusive Black Friday–January 6 rules',()=>{
  assert.deepEqual(itemYear(rows,annual,2026).get('holiday-music').map(w=>[key(w.start),key(w.end)]),[['2026-01-01','2026-01-06'],['2026-11-27','2026-12-31']]);
 });
 test('stable IDs resolve every maintained and dynamically rendered item in every language',()=>{
- for(const row of rows)for(const prefix of ['permissible','impermissible'])for(const item of entries(row,prefix))for(const lang of ['en','ko','ga'])assert.equal(itemHref(item.labels[lang],lang),`#item/${item.id}`);
+ for(const row of rows)for(const prefix of ['permissible','impermissible'])for(const item of entries(row,prefix))for(const lang of supportedLanguages)assert.equal(itemHref(item.labels[lang],lang),`#item/${item.id}`);
  for(let date=localDate(2026,1,1);date.getFullYear()===2026;date=addDays(date,1)){
   for(const period of activeOn(rows,annual,date)){
    const combined={...period};for(const [field,value] of Object.entries(period.guidance||{}))combined[field]=[combined[field],value].filter(Boolean).join(' | ');
-   for(const prefix of ['permissible','impermissible'])for(const item of entries(combined,prefix))for(const lang of ['en','ko','ga'])assert.equal(itemHref(item.labels[lang],lang),`#item/${item.id}`);
+   for(const prefix of ['permissible','impermissible'])for(const item of entries(combined,prefix))for(const lang of supportedLanguages)assert.equal(itemHref(item.labels[lang],lang),`#item/${item.id}`);
   }
  }
  assert.ok(catalog.has('warm-cider'));
@@ -48,7 +49,7 @@ test('apple cider donuts are allowed throughout autumn only', () => {
 });
 test('list links preserve exploratory dates and keep indicators outside anchors',()=>{
  const date=fromKey('2026-10-18');
- for(const lang of ['en','ko','ga']){
+ for(const lang of supportedLanguages){
   const html=currentCard(activeOn(rows,annual,date),lang,messages[lang],1,date);
   assert.match(html,/class="item-link" href="#item\/pumpkin-spice\?date=2026-10-18"/);
   assert.match(html,/<\/a><span class="allowed-overlap">/);

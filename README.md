@@ -18,7 +18,7 @@ npm run build
 node scripts/dev.mjs --dist
 ```
 
-The build copies the static application into `dist/` and inserts the configured title and description into the HTML. Only one preview server can use port 5173 at a time. Node is a development tool; the deployed site needs no backend, accounts, API keys, database, or cloud setup. All application resources are local, including fonts (system font stacks). No analytics or geolocation are used.
+The build copies the static application into `dist/` and inserts the configured title and description into the HTML. Only one preview server can use port 5173 at a time. Node is a development tool; the deployed site needs no backend, accounts, API keys, database, or cloud setup. All application resources are local. Jeju uses a self-hosted font and the other languages use system font stacks. No analytics or geolocation are used.
 
 ## Project map
 
@@ -142,15 +142,15 @@ The website's public URL after deployment is [The Season Says](https://unpixelat
 
 One-time setup on GitHub: open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Commit and push the changes to `main` using GitHub Desktop, then wait for the deployment workflow to succeed. If the initial run happened before enabling Pages, rerun it from Actions. Leave the custom-domain field empty.
 
-The build generates `dist/index.html` (English), `dist/ko/index.html` (Korean), and `dist/ga/index.html` (Irish) from the single `index.html` template. All load the same application and styles in `dist/src/`. Each entry contains localized titles, descriptions, Open Graph and Twitter metadata, a self-referencing canonical, and English/Korean/Irish plus x-default alternates before JavaScript runs.
+The build generates `dist/index.html` (English), `dist/ko/index.html` (Korean), `dist/ga/index.html` (Irish), and `dist/jje/index.html` (Jeju) from the single `index.html` template. All load the same application and styles in `dist/src/`. Each entry contains localized titles, descriptions, Open Graph and Twitter metadata, a self-referencing canonical, and English/Korean/Irish/Jeju plus x-default alternates before JavaScript runs.
 
-Production canonical URLs are `https://unpixelated-ideas.github.io/theseasonsays/`, `https://unpixelated-ideas.github.io/theseasonsays/ko/`, and `https://unpixelated-ideas.github.io/theseasonsays/ga/`. The shared preview image is `https://unpixelated-ideas.github.io/theseasonsays/previewimage.png`.
+Production canonical URLs are `https://unpixelated-ideas.github.io/theseasonsays/`, `https://unpixelated-ideas.github.io/theseasonsays/ko/`, `https://unpixelated-ideas.github.io/theseasonsays/ga/`, and `https://unpixelated-ideas.github.io/theseasonsays/jje/`. The shared preview image is `https://unpixelated-ideas.github.io/theseasonsays/previewimage.png`.
 
 The pathname controls language and overrides `guide-language` in localStorage, including English at the root. The selector updates history without reloading, preserves hash routes such as `#privacy` and `#complete`, and supports Back/Forward. No `/en/` route is generated.
 
 For another static host, run `npm run build` and publish only `dist/`; generated output should not be committed. Navigation discovers the host's mount point from the shared module URL. Canonical/social URLs intentionally continue to identify the official production site; update site configuration if moving it. Both `npm run dev` and `node scripts/dev.mjs --dist` serve localized entries, shared assets, and the PNG image.
 
-Before public release, review Korean and Irish editorial copy with fluent speakers and review the legal terms for your circumstances and provide a public privacy contact method. The feedback page links to a Google Form in the selected language.
+Before public release, review Korean and Irish editorial copy with fluent speakers and review the legal terms for your circumstances and provide a public privacy contact method. The Jeju route uses the existing Korean Google Form. See [Jeju localization and font notes](docs/jeju.md) for coverage and review details.
 
 ## Update log
 
@@ -202,7 +202,7 @@ The centered slider helper is translated in all three languages. Only January 1 
 
 Privacy Policy and Terms of Service use the existing `#privacy` and `#terms` routes, with translated footer links on every page. English uses `/#privacy` and `/#terms`, Korean `/ko/#privacy` and `/ko/#terms`, and Irish `/ga/#privacy` and `/ga/#terms` (beneath the GitHub Pages `/theseasonsays/` base). These fragments work on direct visits and refresh without server rewrites. The language selector keeps the current fragment, and return links retain the language pathname.
 
-The legal text lives in `src/i18n/legal.js`. Its fixed October 10, 2026 date should change only for substantive revisions. The privacy audit found localStorage entries `guide-appearance` and `guide-language`, browser-local date/time/time-zone and system-theme processing, and same-origin CSV/module/style requests. The URL determines language; the saved language entry does not override it. No application cookies, sessionStorage, analytics, profiling, external scripts/fonts, payment collection, or location API were found. GitHub hosting processes technical request information separately, as disclosed in the policy. No repository license file was found; the terms preserve any applicable licenses and third-party rights without inventing a license.
+The legal text lives in `src/i18n/legal.js`. Its fixed October 10, 2026 date should change only for substantive revisions. The privacy audit found localStorage entries `guide-appearance` and `guide-language`, browser-local date/time/time-zone and system-theme processing, and same-origin CSV/module/style requests. The URL determines language; the saved language entry does not override it. The Jeju rendering notice uses sessionStorage to remember dismissal in the current tab. The application uses no cookies, analytics, profiling, third-party scripts or fonts, payment collection, or location API. GitHub hosting processes technical request information separately, as disclosed in the policy. No repository license file was found; the terms preserve any applicable licenses and third-party rights without inventing a license.
 
 Owner review: provide a public contact method for privacy questions (none is currently published; the policy says so), confirm the terms fit your circumstances, and have fluent Korean and Irish speakers review the translations. Run `node scripts/legal-browser-check.mjs` with the built preview server and the optional Playwright configuration described above.
 

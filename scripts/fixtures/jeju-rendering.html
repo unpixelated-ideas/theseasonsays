@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical Hangul rendering check</title>
+<link rel="stylesheet" href="../../src/styles/main.css">
+<link rel="stylesheet" href="../../src/styles/hangul.css">
+<style>
+main {padding-block: 2rem}
+section {margin-block: 1em}
+.sample {line-height: 1.55; white-space: pre-wrap}
+textarea {font: inherit; max-width: 100%}
+</style>
+<main>
+<h1>Historical Hangul rendering check</h1>
+<label>Appearance <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<p id="status" role="status">Checking font…</p>
+<div id="samples"></div>
+</main>
+<script type="module">
+const phrases = ['ᄒᆞᆫ저 옵서예', 'ᄀᆞᇀ은 날', 'ᄆᆞᄋᆞᆷ', 'ᄄᆞᆯ', '어서 오세요'];
+document.querySelector('#theme').onchange = event => {
+  document.documentElement.dataset.theme = event.target.value;
+  document.documentElement.style.background = event.target.value === 'dark' ? '#202820' : '#e5e9de';
+};
+for (const phrase of phrases) {
+  const section = document.createElement('section');
+  section.className = 'card';
+  const points = [...phrase].map(c => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'));
+  section.innerHTML = `<p><code>${points.join(' ')}</code></p><p class="sample">System: ${phrase}</p>
+    <div lang="jje"><p class="sample"><span style="font-size: 16px">${phrase}</span> · <b style="font-size: 24px">${phrase}</b> · <span style="font-size: 40px">${phrase}</span></p>
+    <button type="button" title="${phrase}">${phrase}</button>
+    <textarea aria-label="Round-trip sample">${phrase}</textarea></div>`;
+  document.querySelector('#samples').append(section);
+}
+try {
+  const faces = await document.fonts.load('24px "Nanum YetHangul"', phrases[0]);
+  document.querySelector('#status').textContent = faces.length ? 'Font loaded. Inspect shaping separately.' : 'No font face matched.';
+} catch {
+  document.querySelector('#status').textContent = 'Font blocked or unavailable.';
+}
+</script>
+</html>

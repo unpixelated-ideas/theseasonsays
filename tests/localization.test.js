@@ -39,3 +39,38 @@ test('metadata escapes HTML safely',()=>{
  try{site.productName.en='A & "B" <C>\'D';assert.ok(entryPage(template,'en').includes('A &amp; &quot;B&quot; &lt;C&gt;&#39;D'));}
  finally{site.productName.en=original;}
 });
+
+test('Jeju has complete catalog, section, and calendar coverage', async () => {
+ const {messages} = await import('../src/i18n/messages.js');
+ const {aboutPages} = await import('../src/i18n/about.js');
+ const {itemCopy} = await import('../src/i18n/items.js');
+ const {legalPages} = await import('../src/i18n/legal.js');
+ const {overlapCopy,grayAreaCopy} = await import('../src/i18n/overlaps.js');
+ const {updates,updateLabels} = await import('../src/data/updates.js');
+ const {parseCalendar} = await import('../src/lib/calendar.js');
+ for (const catalog of [messages,aboutPages,itemCopy,legalPages,overlapCopy,updateLabels]) {
+  assert.deepEqual(Object.keys(catalog.jje).sort(),Object.keys(catalog.en).sort());
+  for (const value of Object.values(catalog.jje)) assert.ok(value);
+ }
+ assert.ok(grayAreaCopy.jje);
+ for (const page of ['privacy','terms']) {
+  assert.equal(legalPages.jje[page].length,legalPages.en[page].length);
+  for (const [heading,body] of legalPages.jje[page]) assert.ok(heading && body);
+ }
+ for (const update of updates) {
+  assert.equal(update.jje.length,update.en.length);
+  assert.ok(update.jje.every(Boolean));
+ }
+ const rows = parseCalendar(await readFile(new URL('../src/data/calendar.csv',import.meta.url),'utf8'));
+ const items = value => (value || '').split('|').filter(part => part.trim());
+ for (const row of rows) {
+  assert.ok(row.name_jje && row.description_jje,row.id);
+  for (const field of Object.keys(row).filter(key => /^(im)?permissible_.*_en$/.test(key))) {
+   const translated = field.replace(/_en$/,'_jje');
+   assert.equal(items(row[translated]).length,items(row[field]).length,`${row.id} ${translated}`);
+  }
+ }
+ const moon = rows.find(row => row.id === 'chuseok').permissible_decor_jje;
+ assert.ok(moon.includes('\u1103\u119e\u11af'));
+ assert.equal(new TextDecoder().decode(new TextEncoder().encode(moon)),moon);
+});

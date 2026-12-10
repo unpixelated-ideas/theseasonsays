@@ -1,3 +1,4 @@
+import {intlLocale} from '../lib/formatting.js';
 import { dateItems, itemStatus, itemYearOverview } from '../lib/items.js';
 import { dateTimeLabels } from '../i18n/date-time.js';
 import { itemCopy } from '../i18n/items.js';
@@ -21,11 +22,11 @@ function annualView(overview, year, date, m, copy) {
   const { segments, totals, days } = overview;
   const startOfYear = localDate(year, 1, 1);
   const applicable = statuses.filter(status => totals[status] > 0);
-  const percentage = new Intl.NumberFormat(m.locale, {
+  const percentage = new Intl.NumberFormat(intlLocale(m.locale), {
     style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1,
   });
-  const monthLabel = new Intl.DateTimeFormat(m.locale, { month: 'short' });
-  const localMonths = m.locale.startsWith('ga') ? dateTimeLabels.ga.months : null;
+  const monthLabel = new Intl.DateTimeFormat(intlLocale(m.locale), { month: 'short' });
+  const localMonths = dateTimeLabels[m.locale.split('-')[0]]?.months;
   const range = ({ start, end }) => key(start) === key(end)
     ? formatDate(start, m)
     : copy.period(formatDate(start, m), formatDate(end, m));

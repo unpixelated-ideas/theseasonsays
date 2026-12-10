@@ -1,7 +1,8 @@
+import {supportedLanguages as languages} from '../config/site.js';
 import {activeOn} from './calendar.js';
 import {localDate,addDays,key,daysInYear} from './dates.js';
 const categories=['decor','food','activities','media'];
-const languages=['en','ko','ga'];
+
 const normalize=value=>value.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase();
 export const itemId=label=>normalize(label).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const split=value=>(value||'').split('|').map(x=>x.trim());
